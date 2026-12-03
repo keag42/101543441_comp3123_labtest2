@@ -36,3 +36,19 @@
     transform: rotate(360deg);
   }
 }
+
+.weather-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+.weather-list li {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    font-size: 12px;
+}
