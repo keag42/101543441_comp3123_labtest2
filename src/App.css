@@ -80,3 +80,32 @@
     height: 40px;
     object-fit: contain;
 }
+.city-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 900px;
+    margin: -110px 16px 32px;
+}
+
+.city-button {
+    color: white;
+    background: #3b414c;
+    border: 1px solid #9ca3af;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.city-button:hover,
+.city-button.selected {
+    background: #526581;
+}
+
+.city-button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
