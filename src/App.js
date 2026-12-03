@@ -13,6 +13,7 @@ function App() {
     const [times, setTimes] = useState([]);
     const [temperatures, setTemperatures] = useState([]);
     const [precipitation, setPrecipitation] = useState([]);
+    const city = "Toronto"
 
     useEffect(() => {
         async function getWeather() {
@@ -27,20 +28,44 @@ function App() {
         }
 
         getWeather().catch(console.error);
+        console.log(precipitation)
     }, []);
 
+    
     return (
     <div className="App">
       <header className="App-header">
-        Weather and shit
 
-          <ul className="weather-list">
-              {times.map((time, index) => (
-                  <li key={time}>
-                      {time.split("T")[1]}: {temperatures[index]}°C
-                  </li>
+          <div className="weatherTitle">
+              <h1>Today's {city} Weather</h1>
+              <img src="/earth.svg" alt="Earth" />
+          </div>
+
+          <div className="weather">
+              {[times.slice(0, 12), times.slice(12, 24)].map((row, rowIndex) => (
+                  <div className="weather-row" key={rowIndex}>
+                      {row.map((time, index) => {
+                          const hourIndex = index + rowIndex * 12;
+                          const chance = precipitation[hourIndex];
+                          const icon = chance < 20 ? "/sunny.svg" : chance < 60 ? "/cloudy.svg" : "/rainy.svg";
+
+                          return (
+                              <div className="weather-box" key={time}>
+                                  <img className={"weather-icon"} src={icon} alt={chance < 20 ? "Sunny" : chance < 60 ? "Cloudy" : "Rainy"} />
+                                  <div>{time.split("T")[1]}</div>
+                                  <div>{temperatures[hourIndex]}°C</div>
+                                  <div>{precipitation[hourIndex]}% </div>
+                              </div>
+                          );
+                      })}
+                  </div>
               ))}
-          </ul>
+              <div className="legend">
+                  <div>Time</div>
+                  <div>Temperture</div>
+                  <div>precipitation</div>
+              </div>
+          </div>
 
 
       </header>

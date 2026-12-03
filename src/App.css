@@ -37,18 +37,46 @@
   }
 }
 
-.weather-list {
+.weather {
+    width: 50%;
     display: flex;
-    flex-wrap: nowrap;
-    gap: 4px;
-    list-style: none;
-    padding: 0;
-    width: 100%;
+    flex-direction: column;
+    gap: 24px; /* space between the two rows */
+
 }
 
-.weather-list li {
-    flex: 1 1 0;
-    min-width: 0;
-    text-align: center;
-    font-size: 12px;
+
+.weather-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.weatherTitle{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 150px;
+}
+.weatherTitle img{
+    height: 50px;
+    width: 50px;
+}
+.weather-box {
+    box-sizing: border-box;
+    border: 1px solid white;
+    height: 150px;
+    width: 120px;
+    flex: 0 0 120px;
+}
+.legend {
+    box-sizing: border-box;
+    border: 1px solid white;
+    height: 120px;
+    width: 175px;
+}
+.weather-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
 }
