@@ -1,74 +1,72 @@
-<<<<<<< HEAD
 # 101543441_comp3123_labtest2
-=======
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React weather forecast app for COMP 3123 Lab Test 2. Choose a Canadian city to view its hourly temperature and precipitation probability.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Choose from ten Canadian cities.
+- Fetch hourly weather data when a city is selected.
+- Show time, temperature in Celsius, and precipitation probability.
+- Use RxJS Observables to handle city selections and forecast requests.
+- Pass forecast values to a reusable `WeatherBox` component through props.
+- Choose a weather icon from the precipitation probability.
 
-### `npm start`
+## Technology
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React
+- RxJS
+- Open-Meteo Forecast API
+- CSS
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Setup
 
-### `npm test`
+Requirements: Node.js and npm.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Clone the repository:
 
-### `npm run build`
+   ```bash
+   git clone https://github.com/keag42/101543441_comp3123_labtest2.git
+   ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2. Open the project folder:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   ```bash
+   cd 101543441_comp3123_labtest2
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. Install dependencies:
 
-### `npm run eject`
+   ```bash
+   npm install
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+4. Start the development server:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+   ```bash
+   npm start
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+The app opens at http://localhost:3000.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## API
 
-## Learn More
+This project uses the free [Open-Meteo Forecast API](https://open-meteo.com/). It requests the hourly `temperature_2m` and `precipitation_probability` values for the selected city's coordinates. No API key is required.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The app uses a one-day hourly forecast. The displayed icons are assigned by precipitation chance:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Below 20%: sunny
+- 20% to below 60%: cloudy
+- 60% or higher: rainy
 
-### Code Splitting
+These labels are a simple app-side estimate based on precipitation probability; they are not the API's reported weather condition.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Screenshots
+![working app png](/public/workingAppSS.png)
 
-### Analyzing the Bundle Size
+## Notes and assumptions
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Temperatures are displayed in degrees Celsius.
+- City coordinates are defined in the app.
+- Selecting a city requests a new forecast for that city's coordinates.
+- The icon categories are based on precipitation thresholds, as described above.
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
->>>>>>> 2baefd3 (Initialize project using Create React App)
